@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paytm Smart Subscription & AutoPay Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Pixel 9 Pro Mockup Frame -->
+  <div class="device-container">
+    
+    <!-- Status Bar (Native Android look) -->
+    <div class="status-bar" id="statusBar">
+      <div class="left" id="statusTime">11:23</div>
+      <div class="right">
+        <!-- Signal Strength SVG -->
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M2 22h20V2z"/></svg>
+        <!-- Wifi SVG -->
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21l-12-14c4.667-4 9.333-6 12-6s7.333 2 12 6z"/></svg>
+        <!-- Battery SVG -->
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="transform: rotate(90deg);"><path d="M17 5H3a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zM21 9v6h2V9h-2z"/></svg>
+      </div>
+    </div>
+    
+    <!-- Phone Camera Notch -->
+    <div class="notch"></div>
+
+    <!-- Viewport -->
+    <div class="app-viewport">
+      <div class="screens-container">
+        
+        <!-- ==========================================
+             SCREEN 1: PAYTM HOME
+             ========================================== -->
+        <div class="screen active" id="screen-home">
+          <!-- Home Header -->
+          <div class="home-header">
+            <div class="home-top-bar">
+              <div class="logo-container">
+                <!-- Paytm Logo Wordmark -->
+                <div class="paytm-logo-text" style="font-family: 'Inter', sans-serif; font-size: 20px; font-weight: 900; letter-spacing: -1px; display: inline-flex; align-items: center; line-height: 1; user-select: none;">
+                  <span style="color: #ffffff;">pay</span><span style="color: #00baf2;">tm</span>
+                </div>
+              </div>
+              <div class="profile-avatar" id="avatarIcon">AS</div>
+            </div>
+            
+            <div class="header-search-bar">
+              <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+              <span>Search "Recharge, Bill Payments, Subscriptions"</span>
+            </div>
+
+            <!-- Balance Widget -->
+            <div class="balance-widget">
+              <div class="balance-info">
+                <h4>UPI Bank Account</h4>
+                <div class="amount" id="homeBalance">₹14,250.50</div>
+              </div>
+              <button class="passbook-btn" id="homePassbookBtn">Passbook</button>
+            </div>
+          </div>
+
+          <!-- Quick Actions Grid -->
+          <div class="section-title">
+            UPCOMING & PAYMENTS
+            <span>View All</span>
+          </div>
+          <div class="quick-actions-card">
+            <div class="action-item" id="btnHomeScan">
+              <div class="action-icon-circle">
+                <svg viewBox="0 0 24 24"><path d="M4 4h6v6H4V4zm2 2v2h2V6H6zm0 12v2h2v-2H6zM4 14h6v6H4v-6zm14-10h6v6h-6V4zm2 2v2h2V6h-2zm-6 8h2v2h-2v-2zm2 2h2v2h-2v-2zm-2 2h2v2h-2v-2zm2 2h2v2h-2v-2zm2-4h2v2h-2v-2zm0 4h2v2h-2v-2zm2-2h2v2h-2v-2zM14 4h6v6h-6V4zm2 2v2h2V6h-2z"/></svg>
+              </div>
+              <div class="action-label">Scan & Pay</div>
+            </div>
+            <div class="action-item">
+              <div class="action-icon-circle">
+                <svg viewBox="0 0 24 24"><path d="M21 12.22C21 6.58 16.42 2 10.78 2 5.14 2 .56 6.58.56 12.22c0 5.64 4.58 10.22 10.22 10.22 5.64 0 10.22-4.58 10.22-10.22zM12 6h2v6h-2V6zm0 8h2v2h-2v-2z"/></svg>
+              </div>
+              <div class="action-label">To Mobile</div>
+            </div>
+            <div class="action-item">
+              <div class="action-icon-circle">
+                <svg viewBox="0 0 24 24"><path d="M11.5 2C6.25 2 2 6.25 2 11.5S6.25 21 11.5 21c2.1 0 4.05-.68 5.64-1.84L21.3 23.3l1.42-1.42-4.14-4.14C19.82 16.05 20.5 14.1 20.5 12c0-5.5-4.5-10-9-10zm0 16c-3.58 0-6.5-2.92-6.5-6.5S7.92 5 11.5 5 18 7.92 18 11.5 15.08 18 11.5 18z"/></svg>
+              </div>
+              <div class="action-label">To Self</div>
+            </div>
+            <div class="action-item">
+              <div class="action-icon-circle">
+                <svg viewBox="0 0 24 24"><path d="M4 10h16v2H4zm0 4h16v2H4zm0-8h16v2H4zm0 12h16v2H4z"/></svg>
+              </div>
+              <div class="action-label">To Bank</div>
+            </div>
+          </div>
+
+          <!-- 💙 NEW FEATURE CARD: Smart Subscription Dashboard -->
+          <div class="sub-promo-card" id="btnPromoCard">
+            <div class="promo-header">
+              <span class="promo-badge">NEW</span>
+              <div class="promo-title">💙 Smart Subscription Dashboard</div>
+            </div>
+            <div class="promo-subtitle">Track all recurring payments in one place.</div>
+            
+            <div class="promo-stats-grid">
+              <div class="promo-stat-item">
+                <div class="promo-stat-val" id="promoStatUpcoming">3 Due</div>
+                <div class="promo-stat-label">Upcoming</div>
+              </div>
+              <div class="promo-stat-divider"></div>
+              <div class="promo-stat-item">
+                <div class="promo-stat-val" id="promoStatTotal">₹3,678</div>
+                <div class="promo-stat-label">Monthly Commit</div>
+              </div>
+              <div class="promo-stat-divider"></div>
+              <div class="promo-stat-item">
+                <div class="promo-stat-val" id="promoStatAutoPay">5 Active</div>
+                <div class="promo-stat-label">AutoPay Mandates</div>
+              </div>
+            </div>
+            
+            <div class="promo-cta-row">
+              View Dashboard 
+              <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+            </div>
+          </div>
+
+          <!-- Bill Payments Section -->
+          <div class="section-title">RECHARGE & BILL PAYMENTS</div>
+          <div class="grid-2x4">
+            <div class="action-item">
+              <div class="action-icon-circle">
+                <svg viewBox="0 0 24 24"><path d="M17 1H7c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zm-5 20c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm5.25-3H6.75V5h10.5v13z"/></svg>
+              </div>
+              <div class="action-label">Mobile Recharge</div>
+            </div>
+            <div class="action-item">
+              <div class="action-icon-circle">
+                <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+              </div>
+              <div class="action-label">Electricity</div>
+            </div>
+            <div class="action-item">
+              <div class="action-icon-circle">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+              </div>
+              <div class="action-label">DTH Recharge</div>
+            </div>
+            <div class="action-item">
+              <div class="action-icon-circle">
+                <svg viewBox="0 0 24 24"><path d="M12 2c-5.52 0-10 4.48-10 10s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 10h3l-4 4-4-4h3V8h2v4z"/></svg>
+              </div>
+              <div class="action-label">Credit Card</div>
+            </div>
+          </div>
+
+          <!-- Bottom static promo -->
+          <div class="promo-banner-footer">
+            <div class="banner-footer-text">
+              Win up to ₹1,000 Cashback
+              <span>On setting up subscription AutoPay this week.</span>
+            </div>
+            <button class="banner-footer-btn" id="btnStaticBannerCta">Set Up</button>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SCREEN 2: SUBSCRIPTION DASHBOARD
+             ========================================== -->
+        <div class="screen" id="screen-dashboard">
+          <div class="screen-header">
+            <button class="back-btn header-back-btn" aria-label="Back"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" style="display:block;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button>
+            <h2>Recurring Payments</h2>
+          </div>
+          
+          <div class="stats-highlight-section">
+            <div class="dashboard-total-label">Total Monthly Commitments</div>
+            <div class="dashboard-total-amount" id="dashboardTotalAmount">₹3,678</div>
+            
+            <!-- SVG Donut Chart Area -->
+            <div class="chart-container-box">
+              <svg id="donutChartSvg" width="160" height="160" viewBox="0 0 160 160">
+                <!-- SVG elements will be drawn dynamically via app.js -->
+              </svg>
+              <div class="chart-center-label">
+                <span class="percentage" id="chartCenterPercent">43%</span>
+                <span class="category-name" id="chartCenterLabel">Utilities</span>
+              </div>
+            </div>
+
+            <!-- Categories Legend Grid -->
+            <div class="categories-legend-grid" id="dashboardLegendGrid">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- Interactive Subscription Card Lists -->
+          <div class="cards-list-section">
+            <div class="list-header-row">
+              <h3>Active Subscriptions</h3>
+              <span class="action-link" id="btnManageAutoPayLink">Manage AutoPay &rarr;</span>
+            </div>
+            
+            <div id="subscriptionCardsContainer">
+              <!-- Dynamically populated subscription cards -->
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SCREEN 3: MONTHLY INSIGHTS
+             ========================================== -->
+        <div class="screen" id="screen-insights">
+          <div class="screen-header">
+            <button class="back-btn header-back-btn" aria-label="Back"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" style="display:block;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button>
+            <h2>Monthly Insights</h2>
+          </div>
+          
+          <!-- Month Spend Card -->
+          <div class="insights-header-card">
+            <div class="insights-total-grid">
+              <div class="insights-num-box">
+                <h4>This Month</h4>
+                <div class="val" id="insightsThisMonth">₹3,678</div>
+              </div>
+              <div class="insights-num-box comparison-box">
+                <h4>Last Month</h4>
+                <div class="val" style="color: var(--text-secondary); font-size:16px;">₹3,540</div>
+                <div class="comparison-badge" id="insightsDifference">+₹138</div>
+              </div>
+            </div>
+            
+            <div class="insights-chart-title">6-MONTH BUDGET TREND</div>
+            <!-- Custom Line Chart -->
+            <div class="line-chart-svg-container">
+              <svg id="lineChartSvg" width="100%" height="100%" viewBox="0 0 350 100">
+                <defs>
+                  <linearGradient id="areaGradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="var(--paytm-blue)" stop-opacity="0.3"/>
+                    <stop offset="100%" stop-color="var(--paytm-blue)" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <!-- Month labels as HTML flex row to prevent font distortion -->
+            <div class="chart-labels-row" id="lineChartLabels">
+              <div>Jan</div>
+              <div>Feb</div>
+              <div>Mar</div>
+              <div>Apr</div>
+              <div>May</div>
+              <div class="active">Jun</div>
+            </div>
+          </div>
+
+          <!-- Metric Cards Grid -->
+          <div class="insights-cards-grid">
+            <div class="insight-metric-card">
+              <div class="insight-metric-header">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                Largest Sub
+              </div>
+              <div class="insight-metric-val" id="insightLargestSubName">Electricity Bill</div>
+              <div class="insight-metric-subtext" id="insightLargestSubCost">₹1,580 this month</div>
+            </div>
+            
+            <div class="insight-metric-card">
+              <div class="insight-metric-header">
+                <svg viewBox="0 0 24 24"><path d="M12 2c-5.52 0-10 4.48-10 10s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                Upcoming Payment
+              </div>
+              <div class="insight-metric-val" id="insightUpcomingSubName">Netflix</div>
+              <div class="insight-metric-subtext" id="insightUpcomingSubCost">₹649 tomorrow</div>
+            </div>
+            
+            <div class="insight-metric-card">
+              <div class="insight-metric-header">
+                <svg viewBox="0 0 24 24"><path d="M12 2c-5.52 0-10 4.48-10 10s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                Highest Category
+              </div>
+              <div class="insight-metric-val" id="insightHighestCategoryName">Utilities</div>
+              <div class="insight-metric-subtext" id="insightHighestCategoryPercent">43% of total recurring</div>
+            </div>
+            
+            <div class="insight-metric-card" style="background: linear-gradient(135deg, #FFF9FA, #FFF);">
+              <div class="insight-metric-header" style="color: var(--paytm-success);">
+                <svg viewBox="0 0 24 24"><path d="M12 2c-5.52 0-10 4.48-10 10s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                Money Saved
+              </div>
+              <div class="insight-metric-val" style="color: var(--paytm-success);" id="insightSavedAmount">₹350</div>
+              <div class="insight-metric-subtext" id="insightSavedSubtext">Saved this month</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SCREEN 4: SMART ALERTS
+             ========================================== -->
+        <div class="screen" id="screen-alerts">
+          <div class="screen-header">
+            <button class="back-btn header-back-btn" aria-label="Back"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" style="display:block;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button>
+            <h2>Smart Alerts</h2>
+          </div>
+          
+          <div class="alerts-list-container" id="alertsListContainer">
+            <!-- Dynamic alerts cards populated here -->
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SCREEN 5: MANAGE AUTOPAY
+             ========================================== -->
+        <div class="screen" id="screen-manage-autopay">
+          <div class="screen-header">
+            <button class="back-btn header-back-btn" aria-label="Back"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" style="display:block;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button>
+            <h2>Manage AutoPay</h2>
+          </div>
+          
+          <!-- Instructions -->
+          <div class="swipe-hint-banner">
+            <svg viewBox="0 0 24 24"><path d="M10 9V5h4v4h3l-5 5-5-5h3zm-3 8h10v2H7v-2z"/></svg>
+            Swipe left on any card to Cancel AutoPay
+          </div>
+          
+          <div class="autopay-mandate-list" id="autopayMandatesContainer">
+            <!-- Swipeable mandate items populate here -->
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SCREEN 6: FINANCIAL HEALTH
+             ========================================== -->
+        <div class="screen" id="screen-financial-health">
+          <div class="screen-header">
+            <button class="back-btn header-back-btn" aria-label="Back"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" style="display:block;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button>
+            <h2>Financial Health</h2>
+          </div>
+          
+          <div class="health-score-card">
+            <!-- SVG Score Gauge -->
+            <div class="gauge-svg-container">
+              <svg width="160" height="160" viewBox="0 0 160 160">
+                <!-- Background track -->
+                <circle cx="80" cy="80" r="65" fill="none" stroke="#F1F5F9" stroke-width="12"></circle>
+                <!-- Score Arc -->
+                <circle id="gaugeScoreArc" cx="80" cy="80" r="65" fill="none" stroke="var(--paytm-success)" stroke-width="12" stroke-linecap="round" stroke-dasharray="408.4" stroke-dashoffset="408.4" transform="rotate(-90 80 80)"></circle>
+              </svg>
+              <div class="gauge-center-text">
+                <div class="gauge-score" id="healthGaugeScoreVal">87</div>
+                <div class="gauge-max">Score</div>
+              </div>
+            </div>
+            
+            <div class="health-status-badge" id="healthStatusGrade">Excellent</div>
+            <div class="health-status-desc" id="healthStatusDesc">
+              Your recurring payments are well managed and your commitment score is high.
+            </div>
+          </div>
+          
+          <!-- Forecast warning card -->
+          <div class="forecast-warning-card">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+            <div class="forecast-info">
+              <div class="forecast-title">Wallet Balance Warning</div>
+              <div class="forecast-desc">Recharge ₹150 in the next 2 days to ensure Netflix AutoPay does not fail.</div>
+            </div>
+          </div>
+
+          <div class="section-title">SUGGESTIONS & SAVINGS</div>
+          <div class="suggestions-list-box" id="healthSuggestionsContainer">
+            <!-- Dynamically populated suggestions -->
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SCREEN 7: AI INSIGHTS
+             ========================================== -->
+        <div class="screen" id="screen-ai-insights">
+          <div class="screen-header">
+            <button class="back-btn header-back-btn" aria-label="Back"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" style="display:block;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button>
+            <h2>AI Assistant</h2>
+          </div>
+          
+          <div class="ai-agent-banner">
+            <div class="ai-avatar-glow">
+              <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </div>
+            <div class="ai-banner-details">
+              <h3>Paytm Smart Finance</h3>
+              <p>Active Smart Finance AI</p>
+            </div>
+          </div>
+          
+          <div class="ai-chat-conversation" id="aiChatConversationContainer">
+            <!-- Dynamic AI Cards populated here -->
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SCREEN 8: PROFILE TAB (Hidden routing access point)
+             ========================================== -->
+        <div class="screen" id="screen-profile">
+          <div class="screen-header">
+            <button class="back-btn header-back-btn" aria-label="Back"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" style="display:block;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button>
+            <h2>My Profile</h2>
+          </div>
+          
+          <div class="profile-details-card">
+            <div class="profile-img-placeholder">AS</div>
+            <h3 id="profileName">Aarav Sharma</h3>
+            <p id="profilePhone">+91 98765 43210</p>
+          </div>
+          
+          <div class="profile-menu-section">
+            <!-- HIDDEN LINK FOR PM SHOWCASE -->
+            <div class="profile-menu-item" id="btnProfilePmShowcase">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+              <div class="profile-menu-item-text highlight">PM Showcase Feature Proposal</div>
+              <svg class="chevron" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+            </div>
+            
+            <div class="profile-menu-item" id="btnProfileAutoPay">
+              <svg viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>
+              <div class="profile-menu-item-text">Manage AutoPay Mandates</div>
+              <svg class="chevron" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+            </div>
+            
+            <div class="profile-menu-item" id="btnProfileInsights">
+              <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+              <div class="profile-menu-item-text">Monthly Financial Insights</div>
+              <svg class="chevron" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+            </div>
+            
+            <div class="profile-menu-item" id="btnProfileSecurity">
+              <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 15l-3-3 1.41-1.41L10 13.17l5.59-5.59L17 9l-7 7z"/></svg>
+              <div class="profile-menu-item-text">Security & Settings</div>
+              <svg class="chevron" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SCREEN 9: PM FEATURE PROPOSAL PAGE
+             ========================================== -->
+        <div class="screen" id="screen-pm-showcase">
+          <div class="screen-header">
+            <button class="back-btn header-back-btn" aria-label="Back"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" style="display:block;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button>
+            <h2>PM Feature Proposal</h2>
+          </div>
+          
+          <div class="pm-showcase-container">
+            <div class="pm-header-card">
+              <h3>Smart Subscription & AutoPay</h3>
+              <p>Product Management Pitch Showcase</p>
+            </div>
+            
+            <div class="pm-section-card">
+              <div class="pm-section-title">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                Problem Statement
+              </div>
+              <div class="pm-section-body">
+                Users struggle to keep track of multiple recurring financial commitments (streaming, gym membership, utilities, cloud services) spread across various banking accounts, wallets, and card mandates. AutoPay failures due to insufficient balance lead to customer frustration, loss of services, and manual recharge overheads.
+              </div>
+            </div>
+            
+            <div class="pm-section-card">
+              <div class="pm-section-title">
+                <svg viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7zm2.85 11.1l-.85.6V16h-4v-2.3l-.85-.6C7.8 12.16 7 10.63 7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.63-.8 3.16-2.15 4.1z"/></svg>
+                Core User Insight
+              </div>
+              <div class="pm-section-body">
+                Users don't need another generic digital payment method. What they desperately lack is <strong>consolidated visibility</strong> and <strong>proactive control</strong> over their scheduled financial commitments to avoid surprises.
+              </div>
+            </div>
+            
+            <div class="pm-section-card">
+              <div class="pm-section-title">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                Proposed Solution
+              </div>
+              <div class="pm-section-body">
+                A centralized <strong>Subscription & AutoPay Dashboard</strong> built natively into Paytm.
+                It aggregates spending data, runs an AI recommendation engine (Smart Finance), predicts wallet balance shortages, shows monthly analytics, and provides instant pause/cancel controls to users.
+              </div>
+            </div>
+            
+            <div class="pm-section-card">
+              <div class="pm-section-title">
+                <svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>
+                Expected Business Impact
+              </div>
+              <div class="pm-section-body">
+                <div class="pm-metrics-list">
+                  <div class="pm-metric-bullet"><strong>Higher Engagement:</strong> Elevated Daily Active Users (DAU) checking recurring metrics.</div>
+                  <div class="pm-metric-bullet"><strong>Lower Failure Rates:</strong> Decreased AutoPay transaction failures by predictive balance warnings.</div>
+                  <div class="pm-metric-bullet"><strong>Trust & Transparency:</strong> Improved user satisfaction (CSAT) by providing granular control to cancel/pause mandates.</div>
+                  <div class="pm-metric-bullet"><strong>Wallet Stickiness:</strong> Higher wallet load sizes to fund aggregated subscriptions.</div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="pm-section-card">
+              <div class="pm-section-title">
+                <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+                Key Success Metrics
+              </div>
+              <div class="pm-section-body">
+                <div class="pm-metrics-list">
+                  <div class="pm-metric-bullet">Dashboard Adoption Rate (% of DAU)</div>
+                  <div class="pm-metric-bullet">AutoPay Success Rate (Reduction in failures)</div>
+                  <div class="pm-metric-bullet">Alert CTR & Dismiss Ratios</div>
+                  <div class="pm-metric-bullet">30-day Retention of AutoPay subscribers</div>
+                  <div class="pm-metric-bullet">User NPS / CSAT score regarding subscriptions</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             MOCK SCREENS FOR REST OF TABS (Unimplemented placeholders)
+             ========================================== -->
+        <div class="screen" id="screen-history">
+          <div class="screen-header">
+            <button class="back-btn header-back-btn" aria-label="Back"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" style="display:block;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button>
+            <h2>Balance & History</h2>
+          </div>
+          <div style="padding: 20px; text-align: center; color: var(--text-secondary); font-size:12px;">
+            <p>Mock Balance & Transaction History View</p>
+            <div class="skeleton-loader" style="height: 60px; border-radius: 12px; margin-top:20px;"></div>
+            <div class="skeleton-loader" style="height: 60px; border-radius: 12px; margin-top:12px;"></div>
+            <div class="skeleton-loader" style="height: 60px; border-radius: 12px; margin-top:12px;"></div>
+          </div>
+        </div>
+
+        <div class="screen" id="screen-scan">
+          <div class="screen-header">
+            <button class="back-btn header-back-btn" aria-label="Back"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" style="display:block;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button>
+            <h2>Scan UPI QR</h2>
+          </div>
+          <div style="padding: 40px 20px; text-align: center; color: var(--text-secondary); font-size:12px;">
+            <p>Camera Scanner Interface Mock</p>
+            <div style="width: 200px; height: 200px; border: 4px dashed var(--paytm-blue); border-radius: 16px; margin: 40px auto; display: flex; align-items:center; justify-content:center;">
+              <svg width="48" height="48" fill="var(--paytm-blue)" viewBox="0 0 24 24"><path d="M4 4h6v6H4V4zm2 2v2h2V6H6zm0 12v2h2v-2H6zM4 14h6v6H4v-6zm14-10h6v6h-6V4zm2 2v2h2V6h-2zm-6 8h2v2h-2v-2zm2 2h2v2h-2v-2zm-2 2h2v2h-2v-2zm2 2h2v2h-2v-2zm2-4h2v2h-2v-2zm0 4h2v2h-2v-2zm2-2h2v2h-2v-2zM14 4h6v6h-6V4zm2 2v2h2V6h-2z"/></svg>
+            </div>
+            <p>Align QR Code inside scanner box</p>
+          </div>
+        </div>
+
+        <div class="screen" id="screen-services">
+          <div class="screen-header">
+            <button class="back-btn header-back-btn" aria-label="Back"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" style="display:block;"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button>
+            <h2>All Services</h2>
+          </div>
+          <div style="padding: 20px; text-align: center; color: var(--text-secondary); font-size:12px;">
+            <p>Paytm Core Services & Utilities Grid</p>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top:20px;">
+              <div style="padding:15px; background:white; border-radius:12px;">Recharges</div>
+              <div style="padding:15px; background:white; border-radius:12px;">Tickets</div>
+              <div style="padding:15px; background:white; border-radius:12px;">Loans</div>
+              <div style="padding:15px; background:white; border-radius:12px;">Insurance</div>
+              <div style="padding:15px; background:white; border-radius:12px;">Mutual Funds</div>
+              <div style="padding:15px; background:white; border-radius:12px;">Gold</div>
+            </div>
+          </div>
+        </div>
+
+      </div> <!-- end screens-container -->
+
+      <!-- ==========================================
+           FLOATING ACTION BUTTON (AI Insights Trigger)
+           ========================================== -->
+      <button class="fab-btn" id="fabAiAssistant" title="Paytm AI Assistant">
+        <!-- Chatbot sparkles SVG -->
+        <svg viewBox="0 0 24 24"><path d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z"/></svg>
+      </button>
+
+      <!-- ==========================================
+           GLOBAL BOTTOM SHEETS AND CONFIRMATIONS
+           ========================================== -->
+      <!-- Cancel Confirmation Bottom Sheet -->
+      <div class="bottom-sheet-overlay" id="cancelMandateSheetOverlay">
+        <div class="bottom-sheet">
+          <div class="sheet-drag-handle"></div>
+          <div class="sheet-header">
+            <h3 class="sheet-title">Cancel AutoPay Mandate?</h3>
+            <p class="sheet-desc" id="cancelSheetMerchantDesc">Are you sure you want to cancel Netflix AutoPay mandate? Your subscription may be suspended.</p>
+          </div>
+          <div class="sheet-actions">
+            <button class="sheet-btn cancel-btn" id="btnCancelSheetDismiss">Keep Active</button>
+            <button class="sheet-btn confirm-btn" id="btnCancelSheetConfirm">Cancel AutoPay</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           TOAST NOTIFICATION MODAL
+           ========================================== -->
+      <div class="toast-msg" id="toastMessage">Mandate paused successfully</div>
+
+      <!-- ==========================================
+           SCREEN 10: CELEBRATION SUCCESS ANIMATION OVERLAY
+           ========================================== -->
+      <div class="success-overlay" id="successOverlay">
+        <!-- Confetti canvas overlay -->
+        <canvas id="confetti-canvas"></canvas>
+        <div class="success-card-content">
+          <div class="success-checkmark-wrapper">
+            <!-- Animated SVG checkmark -->
+            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+          </div>
+          <h3 class="success-title">🎉 Great Choice!</h3>
+          <p class="success-subtitle" id="successCancellationDesc">You have successfully canceled Netflix AutoPay.</p>
+          
+          <div class="savings-report-box">
+            <div class="savings-report-label">Monthly Savings</div>
+            <div class="savings-report-amount" id="successSavedMonthly">₹649</div>
+            <div class="savings-report-annual" id="successSavedAnnual">Annual Savings: ₹7,788</div>
+          </div>
+          
+          <button class="success-dismiss-btn" id="btnSuccessDismiss">Done</button>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           BOTTOM TAB NAVIGATION
+           ========================================== -->
+      <div class="bottom-nav">
+        <div class="nav-item active" data-target="screen-home">
+          <!-- Home Icon SVG -->
+          <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+          <span>Home</span>
+        </div>
+        <div class="nav-item" data-target="screen-history">
+          <!-- History Icon SVG -->
+          <svg viewBox="0 0 24 24"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+          <span>Balance History</span>
+        </div>
+        <div class="nav-item scan-item" data-target="screen-scan">
+          <div class="scan-icon-wrapper">
+            <svg viewBox="0 0 24 24"><path d="M4 4h6v6H4V4zm2 2v2h2V6H6zm0 12v2h2v-2H6zM4 14h6v6H4v-6zm14-10h6v6h-6V4zm2 2v2h2V6h-2zm-6 8h2v2h-2v-2zm2 2h2v2h-2v-2zm-2 2h2v2h-2v-2zm2 2h2v2h-2v-2zm2-4h2v2h-2v-2zm0 4h2v2h-2v-2zm2-2h2v2h-2v-2zM14 4h6v6h-6V4zm2 2v2h2V6h-2z"/></svg>
+          </div>
+          <span>Scan</span>
+        </div>
+        <div class="nav-item" data-target="screen-services">
+          <!-- Services Icon SVG -->
+          <svg viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg>
+          <span>Services</span>
+        </div>
+        <div class="nav-item" data-target="screen-profile">
+          <!-- Profile Icon SVG -->
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+          <span>Profile</span>
+        </div>
+      </div>
+      
+    </div> <!-- end app-viewport -->
+    
+    <!-- Android bottom navigation bar line/pill -->
+    <div class="navigation-bar-pill" id="navBarPill"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
